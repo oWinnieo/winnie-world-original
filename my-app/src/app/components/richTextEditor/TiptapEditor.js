@@ -19,6 +19,7 @@ import './TiptapEditor.scss'
 // }
 export const TiptapEditor = ({ config, keyName, value, onChange, register }) => {
     const editor = useEditor({
+        immediatelyRender: false,
         // extensions: [StarterKit.configure({
         //     history: false,
         //     heading: {

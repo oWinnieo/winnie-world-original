@@ -148,11 +148,8 @@ export const userItemConfig = {
 }
 export const userItemValidation = zod.object({
     // title: zod.string().min(1, 'Title is required'),
-    name: zod.string().min(1, {
-        message: 'Name is required 1',
-        required_error: 'Name is required 2',
-        invalid_type_error: 'wtest type' }),
-    email: zod.string().email().min({required_error: 'email is required'}), // wtest
+    name: zod.string().min(1, { message: 'Name is required 1' }),
+    email: zod.string().min(1, { message: 'email is required' }).email(), // wtest
     // userId: zod.string().min(1, { required_error: 'userId is required' }), // wtest
     image: zod.string().refine(
         value => value.startsWith('https://') || value.startsWith('http://'),
